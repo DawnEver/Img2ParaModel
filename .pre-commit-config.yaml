@@ -1,0 +1,72 @@
+
+
+fail_fast: false
+repos:
+- repo: https://github.com/commitizen-tools/commitizen
+  rev: v4.6.0
+  hooks:
+    - id: commitizen
+    # - id: commitizen-branch
+    #   stages: [pre-push]
+
+- repo: local
+  hooks:
+  # - id: generate-changelog
+  #   name: generate changelog
+  #   entry: python -m commitizen changelog
+  #   types: [python]
+  #   language: system
+  #   always_run: true
+  - id: lint-python
+    name: lint Python
+    entry: python -m ruff check --fix --exclude "src/review_agent/__version__.py"
+    types: [python]
+    language: system
+    always_run: true
+  - id: fmt-python
+    name: fmt Python
+    entry: python -m ruff format --exclude "src/review_agent/__version__.py"
+    types: [python]
+    language: system
+    always_run: true
+  # - id: codespell-python
+  #   name: codespell
+  #   entry: codespell
+  #   types: [python]
+  #   language: system
+  #   always_run: true
+  # - id: mypy-python
+  #   name: mypy Python
+  #   entry: python -m mypy
+  #   types: [python]
+  #   language: system
+  #   always_run: true
+
+  # - id: test-python
+  #   name: pytest Python
+  #   entry: python -m pytest -n auto
+  #   types: [python]
+  #   language: system
+  #   always_run: true
+
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v5.0.0
+  hooks:
+  - id: check-added-large-files
+  - id: check-ast
+  - id: check-builtin-literals
+  - id: check-case-conflict
+  - id: check-illegal-windows-names
+  - id: check-json
+  - id: check-merge-conflict
+  - id: check-shebang-scripts-are-executable
+  - id: check-symlinks
+  - id: check-toml
+  - id: check-vcs-permalinks
+  - id: debug-statements
+  - id: destroyed-symlinks
+  - id: end-of-file-fixer
+  - id: fix-byte-order-marker
+  - id: mixed-line-ending
+  - id: requirements-txt-fixer
+  - id: trailing-whitespace
